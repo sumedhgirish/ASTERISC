@@ -1,14 +1,20 @@
 module alu (
-    input reg [15:0] P,
-    input reg [15:0] Q,
+    input [15:0] P_in,
+    input [15:0] Q_in,
     input [3:0] op_code,
     input output_enable,
+    input p_enable,
+    input q_enable,
     output tri [15:0] result
 );
   reg [15:0] S;
+  reg [15:0] P;
+  reg [15:0] Q;
   bufif1 (result, S, output_enable);
   always
     forever begin
+      P = (p_enable) ? P_in : P;
+      Q = (q_enable) ? Q_in : Q;
       case (op_code)
         4'b0001: S = P + Q;
         4'b0010: S = P - Q;

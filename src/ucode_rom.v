@@ -1,3 +1,47 @@
+// Op Code Schema
+/*
+*         -----|-----|-----|-----   -----|-----|-----|-----   -----|-----|-----|-----     -----|-----|-----|-----   -----|-----|-----|-----
+*        |  x  |  x  |  x  |  x  | |  x  |  x  |  x  |  x  | |  x  |  x  |  x  |  x  |   |  x  |  x  |  x  |  x  | |  x  |  x  |  x  |  x  |
+*         -----|-----|-----|-----   -----|-----|-----|-----   -----|-----|-----|-----     -----|-----|-----|-----   -----|-----|-----|-----
+*
+*        <--op type-->                                       <-- ucode index val -->
+*
+*        00: alu op   <--subop-->  <-- alu 4-bit opcode -->
+*                     00: reg-reg                                                        <--  dest reg index  -->  <--   aux reg index   -->
+*                     01: acc-imd                                                        <--              immediate  value               -->
+*                     10: eax-imd                                                        <--              immediate  value               -->
+*                     11: ebx-imd                                                        <--              immediate  value               -->
+*
+*        01: mem op   <- ld addr -> <--     op type     -->
+*                                   0000: load reg-reg                                   <--  dest reg index  -->  <--   src reg index   -->
+*                                   xxxx: load reg-imm                                   <--              immediate  value               -->
+*
+*        02: control
+*                     <-- ctl op ->
+*                     00: jump      <--   subop type    -->
+*                                   0000: unconditional
+*                                   0001: equal
+*                                   0010: not equal
+*                                   0011: less than
+*                                   0100: less or eq
+*                                   0101: greater than
+*                                   0110: greater or eq
+*                                   0111: zero
+*                                   1000: overflow
+*                                   1001: no overflow
+*                                   1010: carry
+*                                   1011: no carry
+*                                   1100: sign
+*                                   1101: no sign
+*
+*        03: int
+*
+*
+*
+*
+*
+* */
+
 module ucode_rom (
     output [15:0] control_signal,
     input  [ 3:0] uic,
